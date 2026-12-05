@@ -719,6 +719,96 @@
             "ratio": "3 / 3",
             "image": "maps/ma-000072.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000073",
+            "author": "-",
+            "title": "-",
+            "date": "0000-00",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000073.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000074",
+            "author": "Fisher, Toyyer, gR0m0vEpgh3c",
+            "title": "-",
+            "date": "2024-01",
+            "size": "3x2",
+            "ratio": "3 / 2",
+            "image": "maps/ma-000074.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000075",
+            "author": "-",
+            "title": "-",
+            "date": "0000-00",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000075.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-000076",
+            "author": "Kurapika, itachi_itachi",
+            "title": "-",
+            "date": "2024-06",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000076.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-000077",
+            "author": "K1GC",
+            "title": "-",
+            "date": "2026-12",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000077.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000078",
+            "author": "BlueNitro, Clasher",
+            "title": "-",
+            "date": "2023-06",
+            "size": "2x3",
+            "ratio": "2 / 3",
+            "image": "maps/ma-000078.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000079",
+            "author": "Mixik666",
+            "title": "-",
+            "date": "2023-11",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000079.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000080",
+            "author": "Fisher, Toyyer",
+            "title": "-",
+            "date": "2023-09",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000080.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000081",
+            "author": "Dron555",
+            "title": "-",
+            "date": "0000-00",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000081.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -3390,6 +3480,126 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/274.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-275",
+            "author": "dema_1, bg1244",
+            "title": "",
+            "date": "2025-08",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/275.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-276",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/276.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-277",
+            "author": "alt_150X",
+            "title": "",
+            "date": "2024-08",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/277.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-278",
+            "author": "alt_150X",
+            "title": "",
+            "date": "2024-08",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/278.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-279",
+            "author": "dema_1, bg1244",
+            "title": "",
+            "date": "2025-07",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/279.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-280",
+            "author": "killwa",
+            "title": "",
+            "date": "2024-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/280.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-281",
+            "author": "Kurapika, itachi_itachi",
+            "title": "",
+            "date": "2024-06",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/281.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-282",
+            "author": "offLandia",
+            "title": "",
+            "date": "2024-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/282.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-283",
+            "author": "Lagan_YT",
+            "title": "",
+            "date": "2024-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/283.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-284",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/284.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-285",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/285.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-286",
+            "author": "Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/286.png",
             "nsfw": false
         }
     ]
