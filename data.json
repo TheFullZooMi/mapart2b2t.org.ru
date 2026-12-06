@@ -3601,6 +3601,46 @@
             "ratio": "1 / 1",
             "image": "maps/286.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-287",
+            "author": "Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/287.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-288",
+            "author": "Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/288.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-289",
+            "author": "Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/289.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-290",
+            "author": "Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/290.png",
+            "nsfw": false
         }
     ]
 }
