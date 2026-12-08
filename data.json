@@ -809,6 +809,16 @@
             "ratio": "1 / 2",
             "image": "maps/ma-000081.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000082",
+            "author": "TheFullZooMi",
+            "title": "-",
+            "date": "2026-12",
+            "size": "3x3",
+            "ratio": "3 / 3",
+            "image": "maps/ma-000082.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
