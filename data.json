@@ -819,6 +819,16 @@
             "ratio": "3 / 3",
             "image": "maps/ma-000082.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000083",
+            "author": "Bad_playerG",
+            "title": "-",
+            "date": "2026-12",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000083.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
