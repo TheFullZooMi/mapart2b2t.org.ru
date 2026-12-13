@@ -849,6 +849,26 @@
             "ratio": "1 / 2",
             "image": "maps/ma-000085.png",
             "nsfw": true
+        },
+        {
+            "id": "ma-000086",
+            "author": "Bad_playerG, SERGOGX81",
+            "title": "-",
+            "date": "2026-12",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000086.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000087",
+            "author": "TheFullZooMi",
+            "title": "-",
+            "date": "2026-12",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000087.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
