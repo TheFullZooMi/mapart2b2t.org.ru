@@ -601,16 +601,6 @@
             "nsfw": false
         },
         {
-            "id": "ma-000061",
-            "author": "Mixik666",
-            "title": "-",
-            "date": "2023-11",
-            "size": "1x2",
-            "ratio": "1 / 2",
-            "image": "maps/ma-000061.png",
-            "nsfw": false
-        },
-        {
             "id": "ma-000062",
             "author": "BlueNitro, Clasher",
             "title": "-",
@@ -889,6 +879,26 @@
             "ratio": "6 / 6",
             "image": "maps/ma-000089.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000090",
+            "author": "Clasher, BlueNitro, Fisher",
+            "title": "-",
+            "date": "2023-06",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000090.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000091",
+            "author": "Vovik_1914, goghop, _tord_000_, Oxygenum, OniiSanMod, d1n0, GypMaH123333, Toyyer, Dying78, prizrak_bro, Asd51, apelcin4ik_RTX6",
+            "title": "-",
+            "date": "2023-09",
+            "size": "4x4",
+            "ratio": "4 / 4",
+            "image": "maps/ma-000091.png",
+            "nsfw": true
         }
     ],
     "smallMaps": [
@@ -3750,6 +3760,56 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/293.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-294",
+            "author": "MoonWhisper",
+            "title": "",
+            "date": "2022-04",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/294.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-295",
+            "author": "anus_fermera37",
+            "title": "",
+            "date": "2023-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/295.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-296",
+            "author": "anus_fermera37",
+            "title": "",
+            "date": "2023-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/296.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-297",
+            "author": "karatel148",
+            "title": "",
+            "date": "2023-08",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/297.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-298",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/298.png",
             "nsfw": false
         }
     ]
