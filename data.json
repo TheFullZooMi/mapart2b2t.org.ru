@@ -869,6 +869,26 @@
             "ratio": "1 / 2",
             "image": "maps/ma-000087.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000088",
+            "author": "Vladvortex, TheFullZooMi",
+            "title": "-",
+            "date": "2026-12",
+            "size": "2x3",
+            "ratio": "2 / 3",
+            "image": "maps/ma-000088.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000089",
+            "author": "twincc, EsdeD12",
+            "title": "-",
+            "date": "2026-12",
+            "size": "6x6",
+            "ratio": "6 / 6",
+            "image": "maps/ma-000089.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -3720,6 +3740,16 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/292.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-293",
+            "author": "REZONATOR, Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/293.png",
             "nsfw": false
         }
     ]
