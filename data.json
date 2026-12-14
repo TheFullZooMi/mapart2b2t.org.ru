@@ -899,6 +899,16 @@
             "ratio": "4 / 4",
             "image": "maps/ma-000091.png",
             "nsfw": true
+        },
+        {
+            "id": "ma-000092",
+            "author": "Vovik_1914, Toyyer, Oxygenum, apelcin4ik_RTX6",
+            "title": "-",
+            "date": "2023-09",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000092.png",
+            "nsfw": true
         }
     ],
     "smallMaps": [
