@@ -919,6 +919,16 @@
             "ratio": "2 / 4",
             "image": "maps/ma-000093.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000094",
+            "author": "TheFullZooMi, Vladvortex",
+            "title": "-",
+            "date": "2026-12",
+            "size": "3x3",
+            "ratio": "3 / 3",
+            "image": "maps/ma-000094.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
