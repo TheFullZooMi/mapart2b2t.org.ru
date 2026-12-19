@@ -929,6 +929,66 @@
             "ratio": "3 / 3",
             "image": "maps/ma-000094.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000095",
+            "author": "Anton_3827",
+            "title": "-",
+            "date": "2025-08",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000095.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000096",
+            "author": "understarsz",
+            "title": "-",
+            "date": "0000-00",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000096.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000097",
+            "author": "Recsplan",
+            "title": "-",
+            "date": "2025-08",
+            "size": "8x5",
+            "ratio": "8 / 5",
+            "image": "maps/ma-000097.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000098",
+            "author": "Qvizex",
+            "title": "-",
+            "date": "2024-05",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000098.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000099",
+            "author": "Twedis",
+            "title": "-",
+            "date": "2023-05",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000099.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-000100",
+            "author": "ashvira, Twedis",
+            "title": "-",
+            "date": "0000-00",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000100.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -3840,6 +3900,26 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/298.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-299",
+            "author": "Piitzo, Sadzetros",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/299.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-300",
+            "author": "dapl135",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/300.png",
             "nsfw": false
         }
     ]
