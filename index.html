@@ -1690,47 +1690,6 @@ body { overflow-x: clip; }
         </div>
 
 
-        <!-- Сортировка -->
-
-        <div class="sort-box">
-
-            <span class="sort-label">
-                Сортировка
-            </span>
-
-            <select
-                class="sort-select"
-                id="sortSelect">
-
-                <option value="date-desc">
-                    Новые → старые
-                </option>
-
-                <option value="date-asc">
-                    Старые → новые
-                </option>
-
-                <option value="id-desc">
-                    По номеру: последний → 1
-                </option>
-
-                <option value="size-desc">
-                    Большие → маленькие
-                </option>
-
-                <option value="size-asc">
-                    Маленькие → большие
-                </option>
-
-                <option value="selected">
-                    Только выбранные
-                </option>
-
-            </select>
-
-        </div>
-
-
         <!-- 18+ -->
 
         <button
@@ -1821,6 +1780,44 @@ body { overflow-x: clip; }
             <option value="xl">17 карт и больше</option>
         </select>
     </label>
+
+    <div class="sort-box">
+
+        <span class="sort-label">
+            Сортировка
+        </span>
+
+        <select
+            class="sort-select"
+            id="sortSelect">
+
+            <option value="date-desc">
+                Новые → старые
+            </option>
+
+            <option value="date-asc">
+                Старые → новые
+            </option>
+
+            <option value="id-desc">
+                По номеру: последний → 1
+            </option>
+
+            <option value="size-desc">
+                Большие → маленькие
+            </option>
+
+            <option value="size-asc">
+                Маленькие → большие
+            </option>
+
+            <option value="selected">
+                Только выбранные
+            </option>
+
+        </select>
+
+    </div>
 
     <button type="button" class="filter-chip" id="authorChip" hidden title="Убрать фильтр по автору">
         Автор: <b id="authorChipName"></b> <span aria-hidden="true">×</span>
@@ -2550,6 +2547,12 @@ selectionToggle.addEventListener("click", function() {
 selectionCopy.addEventListener("click", copySelectionLink);
 
 readSelectionFromUrl();
+
+// ссылка с выбранными артами сразу открывается в режиме «Только выбранные»
+// (в localStorage это не пишем, чтобы не менять обычную сортировку пользователя)
+if (pendingShortSelection.length || selectedIds.size) {
+    currentSort = "selected";
+}
 
 
 /* =========================================================
