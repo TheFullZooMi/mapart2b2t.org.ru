@@ -1710,6 +1710,10 @@ body { overflow-x: clip; }
                     Старые → новые
                 </option>
 
+                <option value="id-desc">
+                    По номеру: последний → 1
+                </option>
+
                 <option value="size-desc">
                     Большие → маленькие
                 </option>
@@ -2779,6 +2783,26 @@ function sortMaps(maps) {
             function(a, b) {
 
                 return compareByDate(a, b, 1);
+
+            }
+        );
+
+    }
+
+
+    else if (
+        currentSort ===
+        "id-desc"
+    ) {
+
+        // по порядку добавления на сайт (по номеру арта)
+        result.sort(
+            function(a, b) {
+
+                return (
+                    getOrderNumber(b) -
+                    getOrderNumber(a)
+                );
 
             }
         );
