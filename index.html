@@ -1654,6 +1654,53 @@ body { overflow-x: clip; }
 }
 .bug-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (hover: none) { .bug-button { opacity: .16; } }
+
+/* =========================================================
+   ВКЛАДКИ И НАТУРАЛЬНЫЙ МАСШТАБ
+   ========================================================= */
+.view-tabs { max-width: 1800px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.view-tab {
+    padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--glass); box-shadow: var(--shadow);
+    color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+.view-tab:hover { color: var(--text); }
+.view-tab.active { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--glass)); }
+
+#scaleSection { display: none; }
+body.view-scale #scaleSection { display: block; }
+body.view-scale .gallery-section { display: none; }
+
+.scale-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 11px; font-weight: 600; }
+.scale-tools input[type=range] { width: 160px; accent-color: var(--accent); cursor: pointer; }
+.scale-percent { min-width: 40px; text-align: right; color: var(--text); }
+.scale-reset {
+    padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--glass); color: var(--text); font: inherit; font-size: 11px; font-weight: 650; cursor: pointer;
+}
+.scale-reset:hover { border-color: var(--accent); }
+.scale-note { margin: -8px 0 16px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.scale-wrap { overflow-x: auto; padding-bottom: 6px; }
+.scale-board { position: relative; }
+.scale-tile {
+    position: absolute; overflow: hidden; cursor: pointer;
+    background: #252525; outline: 1px solid var(--border); outline-offset: -1px;
+}
+.scale-tile img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.scale-board.pixelated img { image-rendering: pixelated; }
+.scale-tile:hover { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 5; }
+.scale-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px;
+    font-size: 11px; font-weight: 600; color: #fff;
+    background: linear-gradient(transparent, rgba(0,0,0,.78));
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; transition: opacity .15s; pointer-events: none;
+}
+.scale-tile:hover .scale-cap { opacity: 1; }
+.scale-tile.selected {
+    outline: 4px solid var(--accent); outline-offset: -4px; z-index: 6;
+}
 </style>
 
 </head>
@@ -1836,11 +1883,16 @@ body { overflow-x: clip; }
 
 
 
+<div class="view-tabs" id="viewTabs">
+    <button type="button" class="view-tab active" id="tabGallery">Галерея</button>
+    <button type="button" class="view-tab" id="tabScale">Натуральный масштаб</button>
+</div>
+
 <!-- =========================================================
      BIG MAPS
      ========================================================= -->
 
-<section class="section">
+<section class="section gallery-section">
 
     <div class="section-header">
 
@@ -1873,7 +1925,7 @@ body { overflow-x: clip; }
      SMALL MAPS
      ========================================================= -->
 
-<section class="section">
+<section class="section gallery-section">
 
     <div class="section-header">
 
@@ -1897,6 +1949,40 @@ body { overflow-x: clip; }
     <div
         class="small-grid"
         id="smallMaps">
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SCALE VIEW
+     ========================================================= -->
+
+<section class="section" id="scaleSection">
+
+    <div class="section-header">
+
+        <div class="section-title">
+            <h2>Натуральный масштаб</h2>
+            <span class="section-count" id="scaleCount">0</span>
+        </div>
+
+        <div class="scale-tools">
+            <span>Масштаб</span>
+            <input type="range" id="scaleRange" min="32" max="256" step="8" value="128">
+            <span class="scale-percent" id="scalePercent">100%</span>
+            <button type="button" class="scale-reset" id="scaleReset">100% (1 блок = 1 px)</button>
+        </div>
+
+    </div>
+
+    <p class="scale-note">
+        Все арты показаны в одном масштабе: одна карта — это 128×128 блоков, поэтому большие арты
+        выглядят больше маленьких. При 100% один блок равен одному пикселю.
+    </p>
+
+    <div class="scale-wrap" id="scaleWrap">
+        <div class="scale-board" id="scaleBoard"></div>
     </div>
 
 </section>
@@ -2499,6 +2585,9 @@ function updateSelectionUI() {
 }
 
 function updateSelectedCards() {
+    document.querySelectorAll(".scale-tile").forEach(function(tile) {
+        tile.classList.toggle("selected", selectedIds.has(tile.dataset.key));
+    });
     document.querySelectorAll(".big-card[data-map-id], .small-card[data-map-id]").forEach(function(card) {
         const key = (card.dataset.mapType === "small" ? "s:" : "b:") + card.dataset.mapId;
         card.classList.toggle("selected", selectedIds.has(key));
@@ -3244,9 +3333,192 @@ function render() {
 
     updateAgeMode();
     updateSelectionUI();
+
+    if (scaleActive) renderScaleView();
+
     updateSelectedCards();
 }
 
+
+
+/* =========================================================
+   НАТУРАЛЬНЫЙ МАСШТАБ (вкладка с мозаикой)
+   1 карта = 128 блоков; при масштабе 100% один блок = один пиксель.
+   Арты раскладываются плотной мозаикой по сетке из карт.
+   ========================================================= */
+
+const SCALE_BASE = 128;
+
+const tabGallery = document.getElementById("tabGallery");
+const tabScale = document.getElementById("tabScale");
+const scaleWrap = document.getElementById("scaleWrap");
+const scaleBoard = document.getElementById("scaleBoard");
+const scaleRange = document.getElementById("scaleRange");
+const scalePercent = document.getElementById("scalePercent");
+const scaleReset = document.getElementById("scaleReset");
+const scaleCount = document.getElementById("scaleCount");
+
+let scaleActive = false;
+let scaleUnit = parseInt(localStorage.getItem("gallery-scale"), 10);
+if (!(scaleUnit >= 32 && scaleUnit <= 256)) {
+    scaleUnit = window.innerWidth < 768 ? 64 : SCALE_BASE;
+}
+
+function setScaleUnit(value) {
+    scaleUnit = Math.max(32, Math.min(256, value));
+    scaleRange.value = scaleUnit;
+    scalePercent.textContent = Math.round(scaleUnit / SCALE_BASE * 100) + "%";
+    localStorage.setItem("gallery-scale", scaleUnit);
+    layoutScale();
+}
+
+function renderScaleView() {
+
+    scaleBoard.textContent = "";
+
+    const bigSet = new Set(visibleLists.big);
+    const maps = sortMaps(visibleLists.big.concat(visibleLists.small));
+
+    scaleCount.textContent = maps.length;
+
+    if (!maps.length) {
+        scaleBoard.style.width = scaleBoard.style.height = "";
+        scaleBoard.innerHTML = '<div class="empty-note">Ничего не найдено</div>';
+        return;
+    }
+
+    maps.forEach(function(map) {
+
+        const big = bigSet.has(map);
+        const tile = document.createElement("div");
+        tile.className = "scale-tile";
+        tile.dataset.key = selectionKey(map, big);
+        tile._w = getWidth(map);
+        tile._h = getHeight(map);
+
+        const hidden = map.nsfw && !adultsAllowed;
+
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.draggable = false;
+        img.alt = "Мап-арт";
+        img.src = map.image || "";
+        tile.appendChild(img);
+
+        if (hidden) {
+            tile.classList.add("nsfw");
+            const cover = document.createElement("div");
+            cover.className = "nsfw-cover";
+            cover.innerHTML =
+                "<div class='nsfw-label'>18+</div>" +
+                "<div class='nsfw-hint'>Контент скрыт</div>";
+            tile.appendChild(cover);
+        } else {
+            const cap = document.createElement("div");
+            cap.className = "scale-cap";
+            cap.textContent = (map.author || "Неизвестный автор") + " · " + getSizeText(map);
+            tile.appendChild(cap);
+        }
+
+        tile.addEventListener("click", function() {
+            if (map.nsfw && !adultsAllowed) return;
+            if (selectionMode) {
+                toggleSelected(map, big);
+                return;
+            }
+            openViewer(map, map.image || "");
+        });
+
+        scaleBoard.appendChild(tile);
+
+    });
+
+    layoutScale();
+    updateSelectedCards();
+
+}
+
+function layoutScale() {
+
+    if (!scaleActive) return;
+
+    const tiles = Array.from(scaleBoard.querySelectorAll(".scale-tile"));
+    if (!tiles.length) return;
+
+    const unit = scaleUnit;
+
+    let maxW = 1;
+    tiles.forEach(function(tile) {
+        tile._cw = Math.max(1, Math.ceil(tile._w));
+        tile._ch = Math.max(1, Math.ceil(tile._h));
+        if (tile._cw > maxW) maxW = tile._cw;
+    });
+
+    // сколько карт помещается в ширину; слишком широкий арт — прокрутка вбок
+    const cols = Math.max(Math.floor(scaleWrap.clientWidth / unit), maxW);
+    const heights = new Array(cols).fill(0);
+    let totalRows = 0;
+
+    tiles.forEach(function(tile) {
+
+        let bestX = 0;
+        let bestY = Infinity;
+
+        for (let x = 0; x + tile._cw <= cols; x++) {
+            let y = 0;
+            for (let k = x; k < x + tile._cw; k++) {
+                if (heights[k] > y) y = heights[k];
+            }
+            if (y < bestY) {
+                bestY = y;
+                bestX = x;
+            }
+        }
+
+        for (let k = bestX; k < bestX + tile._cw; k++) {
+            heights[k] = bestY + tile._ch;
+        }
+        if (bestY + tile._ch > totalRows) totalRows = bestY + tile._ch;
+
+        tile.style.left = bestX * unit + "px";
+        tile.style.top = bestY * unit + "px";
+        tile.style.width = tile._w * unit + "px";
+        tile.style.height = tile._h * unit + "px";
+
+    });
+
+    scaleBoard.style.width = cols * unit + "px";
+    scaleBoard.style.height = totalRows * unit + "px";
+    scaleBoard.classList.toggle("pixelated", unit >= SCALE_BASE);
+
+}
+
+function setView(view) {
+
+    scaleActive = view === "scale";
+
+    document.body.classList.toggle("view-scale", scaleActive);
+    tabGallery.classList.toggle("active", !scaleActive);
+    tabScale.classList.toggle("active", scaleActive);
+
+    if (scaleActive) renderScaleView();
+    else scaleBoard.textContent = "";   // не держим картинки, пока вкладка закрыта
+
+}
+
+tabGallery.addEventListener("click", function() { setView("gallery"); });
+tabScale.addEventListener("click", function() { setView("scale"); });
+scaleRange.addEventListener("input", function() { setScaleUnit(parseInt(scaleRange.value, 10)); });
+scaleReset.addEventListener("click", function() { setScaleUnit(SCALE_BASE); });
+
+let scaleResizeTimer;
+window.addEventListener("resize", function() {
+    clearTimeout(scaleResizeTimer);
+    scaleResizeTimer = setTimeout(layoutScale, 150);
+});
+
+setScaleUnit(scaleUnit);
 
 
 /* =========================================================
