@@ -1701,6 +1701,51 @@ body.view-scale .gallery-section { display: none; }
 .scale-tile.selected {
     outline: 4px solid var(--accent); outline-offset: -4px; z-index: 6;
 }
+
+/* =========================================================
+   ВРЕМЕННАЯ ШКАЛА
+   ========================================================= */
+#timelineSection { display: none; }
+body.view-timeline #timelineSection { display: block; }
+body.view-timeline .gallery-section { display: none; }
+
+.tl-viewport {
+    position: relative; overflow: hidden; height: 74vh; min-height: 460px;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.tl-viewport.dragging { cursor: grabbing; }
+.tl-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.tl-world.pixelated img { image-rendering: pixelated; }
+.tl-up, .tl-down { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.tl-viewport .scale-tile { cursor: inherit; }
+.tl-viewport .scale-tile:hover { cursor: pointer; }
+.tl-viewport.dragging .scale-tile:hover { cursor: grabbing; }
+
+.tl-ruler {
+    position: absolute; left: 0; right: 0; height: 48px; z-index: 20;
+    pointer-events: none; overflow: hidden;
+    background: color-mix(in srgb, var(--container) 90%, transparent);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.tl-ruler::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 24px; height: 2px;
+    background: var(--accent); opacity: .75;
+}
+.tl-y, .tl-m { position: absolute; display: none; }
+.tl-y { top: 0; height: 24px; border-left: 2px solid var(--accent); }
+.tl-y span {
+    position: absolute; top: 3px; white-space: nowrap;
+    font-size: 13px; font-weight: 750; color: var(--text);
+}
+.tl-m { top: 26px; height: 22px; border-left: 1px solid var(--border); }
+.tl-m span {
+    position: absolute; left: 0; right: 0; top: 4px; text-align: center; overflow: hidden;
+    white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--muted);
+}
+.tl-m.empty span { opacity: .55; }
 </style>
 
 </head>
@@ -1886,6 +1931,7 @@ body.view-scale .gallery-section { display: none; }
 <div class="view-tabs" id="viewTabs">
     <button type="button" class="view-tab active" id="tabGallery">Галерея</button>
     <button type="button" class="view-tab" id="tabScale">Натуральный масштаб</button>
+    <button type="button" class="view-tab" id="tabTimeline">Временная шкала</button>
 </div>
 
 <!-- =========================================================
@@ -1983,6 +2029,47 @@ body.view-scale .gallery-section { display: none; }
 
     <div class="scale-wrap" id="scaleWrap">
         <div class="scale-board" id="scaleBoard"></div>
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TIMELINE VIEW
+     ========================================================= -->
+
+<section class="section" id="timelineSection">
+
+    <div class="section-header">
+
+        <div class="section-title">
+            <h2>Временная шкала</h2>
+            <span class="section-count" id="tlCount">0</span>
+        </div>
+
+        <div class="scale-tools">
+            <span>Масштаб</span>
+            <input type="range" id="tlRange" min="-6.5" max="2" step="0.01" value="-3">
+            <span class="scale-percent" id="tlPercent">100%</span>
+            <button type="button" class="scale-reset" id="tlFit">Показать всё</button>
+            <button type="button" class="scale-reset" id="tlOne">100% (1 блок = 1 px)</button>
+        </div>
+
+    </div>
+
+    <p class="scale-note">
+        Арты стоят по месяцам над и под шкалой в натуральном размере (одна карта — 128×128 блоков).
+        Внутри месяца ближе к шкале стоят те, что добавлены раньше. Тяните шкалу мышью или пальцем,
+        колёсико мыши или щипок меняют масштаб. Ширина месяца подстраивается под самый широкий арт,
+        поэтому шкала растянута неравномерно, а пустые месяцы сжаты.
+    </p>
+
+    <div class="tl-viewport" id="tlViewport">
+        <div class="tl-world" id="tlWorld">
+            <div class="tl-up" id="tlUp"></div>
+            <div class="tl-down" id="tlDown"></div>
+        </div>
+        <div class="tl-ruler" id="tlRuler"></div>
     </div>
 
 </section>
@@ -3335,6 +3422,7 @@ function render() {
     updateSelectionUI();
 
     if (scaleActive) renderScaleView();
+    if (timelineActive) renderTimeline(true);
 
     updateSelectedCards();
 }
@@ -3351,6 +3439,7 @@ const SCALE_BASE = 128;
 
 const tabGallery = document.getElementById("tabGallery");
 const tabScale = document.getElementById("tabScale");
+const tabTimeline = document.getElementById("tabTimeline");
 const scaleWrap = document.getElementById("scaleWrap");
 const scaleBoard = document.getElementById("scaleBoard");
 const scaleRange = document.getElementById("scaleRange");
@@ -3359,6 +3448,7 @@ const scaleReset = document.getElementById("scaleReset");
 const scaleCount = document.getElementById("scaleCount");
 
 let scaleActive = false;
+let timelineActive = false;
 let scaleUnit = parseInt(localStorage.getItem("gallery-scale"), 10);
 if (!(scaleUnit >= 32 && scaleUnit <= 256)) {
     scaleUnit = window.innerWidth < 768 ? 64 : SCALE_BASE;
@@ -3370,6 +3460,57 @@ function setScaleUnit(value) {
     scalePercent.textContent = Math.round(scaleUnit / SCALE_BASE * 100) + "%";
     localStorage.setItem("gallery-scale", scaleUnit);
     layoutScale();
+}
+
+let tlMoved = false;   // true, если мышь тащили: клик по арту после перетаскивания не открывает просмотр
+
+function createScaleTile(map, big) {
+
+    const tile = document.createElement("div");
+    tile.className = "scale-tile";
+    tile.dataset.key = selectionKey(map, big);
+    tile._w = getWidth(map);
+    tile._h = getHeight(map);
+
+    const hidden = map.nsfw && !adultsAllowed;
+
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.draggable = false;
+    img.alt = "Мап-арт";
+    img.src = map.image || "";
+    tile.appendChild(img);
+
+    if (hidden) {
+        tile.classList.add("nsfw");
+        const cover = document.createElement("div");
+        cover.className = "nsfw-cover";
+        cover.innerHTML =
+            "<div class='nsfw-label'>18+</div>" +
+            "<div class='nsfw-hint'>Контент скрыт</div>";
+        tile.appendChild(cover);
+    } else {
+        const cap = document.createElement("div");
+        cap.className = "scale-cap";
+        cap.textContent =
+            (map.author || "Неизвестный автор") + " · " +
+            getSizeText(map) + " · " + formatDate(map.date);
+        tile.appendChild(cap);
+    }
+
+    tile.addEventListener("click", function() {
+        if (tlMoved) return;
+        if (map.nsfw && !adultsAllowed) return;
+        if (selectionMode) {
+            toggleSelected(map, big);
+            return;
+        }
+        openViewer(map, map.image || "");
+    });
+
+    return tile;
+
 }
 
 function renderScaleView() {
@@ -3388,50 +3529,7 @@ function renderScaleView() {
     }
 
     maps.forEach(function(map) {
-
-        const big = bigSet.has(map);
-        const tile = document.createElement("div");
-        tile.className = "scale-tile";
-        tile.dataset.key = selectionKey(map, big);
-        tile._w = getWidth(map);
-        tile._h = getHeight(map);
-
-        const hidden = map.nsfw && !adultsAllowed;
-
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.draggable = false;
-        img.alt = "Мап-арт";
-        img.src = map.image || "";
-        tile.appendChild(img);
-
-        if (hidden) {
-            tile.classList.add("nsfw");
-            const cover = document.createElement("div");
-            cover.className = "nsfw-cover";
-            cover.innerHTML =
-                "<div class='nsfw-label'>18+</div>" +
-                "<div class='nsfw-hint'>Контент скрыт</div>";
-            tile.appendChild(cover);
-        } else {
-            const cap = document.createElement("div");
-            cap.className = "scale-cap";
-            cap.textContent = (map.author || "Неизвестный автор") + " · " + getSizeText(map);
-            tile.appendChild(cap);
-        }
-
-        tile.addEventListener("click", function() {
-            if (map.nsfw && !adultsAllowed) return;
-            if (selectionMode) {
-                toggleSelected(map, big);
-                return;
-            }
-            openViewer(map, map.image || "");
-        });
-
-        scaleBoard.appendChild(tile);
-
+        scaleBoard.appendChild(createScaleTile(map, bigSet.has(map)));
     });
 
     layoutScale();
@@ -3497,18 +3595,25 @@ function layoutScale() {
 function setView(view) {
 
     scaleActive = view === "scale";
+    timelineActive = view === "timeline";
 
     document.body.classList.toggle("view-scale", scaleActive);
-    tabGallery.classList.toggle("active", !scaleActive);
+    document.body.classList.toggle("view-timeline", timelineActive);
+    tabGallery.classList.toggle("active", !scaleActive && !timelineActive);
     tabScale.classList.toggle("active", scaleActive);
+    tabTimeline.classList.toggle("active", timelineActive);
 
     if (scaleActive) renderScaleView();
     else scaleBoard.textContent = "";   // не держим картинки, пока вкладка закрыта
+
+    if (timelineActive) renderTimeline(false);
+    else clearTimeline();
 
 }
 
 tabGallery.addEventListener("click", function() { setView("gallery"); });
 tabScale.addEventListener("click", function() { setView("scale"); });
+tabTimeline.addEventListener("click", function() { setView("timeline"); });
 scaleRange.addEventListener("input", function() { setScaleUnit(parseInt(scaleRange.value, 10)); });
 scaleReset.addEventListener("click", function() { setScaleUnit(SCALE_BASE); });
 
@@ -3519,6 +3624,427 @@ window.addEventListener("resize", function() {
 });
 
 setScaleUnit(scaleUnit);
+
+
+/* =========================================================
+   ВРЕМЕННАЯ ШКАЛА
+   Арты стоят по месяцам над и под шкалой в натуральном размере
+   (1 карта = 128 блоков, при 100% один блок = один пиксель).
+   Шкалу можно тянуть мышью и масштабировать колёсиком / щипком.
+   ========================================================= */
+
+const tlViewport = document.getElementById("tlViewport");
+const tlWorld = document.getElementById("tlWorld");
+const tlUp = document.getElementById("tlUp");
+const tlDown = document.getElementById("tlDown");
+const tlRuler = document.getElementById("tlRuler");
+const tlRange = document.getElementById("tlRange");
+const tlPercent = document.getElementById("tlPercent");
+const tlFit = document.getElementById("tlFit");
+const tlOne = document.getElementById("tlOne");
+const tlCount = document.getElementById("tlCount");
+
+const TL_MONTHS = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
+const TL_ZMIN = 0.01;
+const TL_ZMAX = 4;
+const TL_BAND = 26;     // отступ артов от шкалы, в пикселях экрана
+
+const tl = {
+    z: 1, tx: 20, ty: 0,
+    cols: [],            // колонки месяцев: {x, w, year, month, undated}
+    years: [],           // сегменты годов: {x0, x1, label}
+    width: 0, upH: 0, downH: 0,
+    count: -1,
+    ready: false,
+    colEls: [], yearEls: [],
+    raf: 0
+};
+
+function clearTimeline() {
+    tlUp.textContent = "";
+    tlDown.textContent = "";
+    tlRuler.textContent = "";
+    tl.cols = [];
+    tl.years = [];
+    tl.colEls = [];
+    tl.yearEls = [];
+    tl.ready = false;
+    tl.count = -1;
+}
+
+// месяц арта как число (год*12 + месяц), null — если даты нет
+function timelineMonthIndex(map) {
+    const m = String(map.date || "").match(/^(\d{4})(?:-(\d{1,2}))?/);
+    if (!m) return null;
+    const year = parseInt(m[1], 10);
+    if (!year) return null;
+    let month = m[2] ? parseInt(m[2], 10) : 1;
+    if (month < 1 || month > 12) month = 1;
+    return year * 12 + (month - 1);
+}
+
+function renderTimeline(keepView) {
+
+    const bigSet = new Set(visibleLists.big);
+    const maps = visibleLists.big.concat(visibleLists.small);
+
+    const prevCount = tl.count;
+    clearTimeline();
+
+    tl.count = maps.length;
+    tlCount.textContent = maps.length;
+
+    if (!maps.length) {
+        tlRuler.innerHTML = "";
+        tlUp.innerHTML = "";
+        tlDown.innerHTML = '<div class="empty-note" style="position:absolute;left:20px;top:40px;width:320px;">Ничего не найдено</div>';
+        tl.ready = false;
+        tlWorld.style.transform = "none";
+        tlUp.style.transform = tlDown.style.transform = "none";
+        return;
+    }
+
+    // группируем по месяцам
+    const groups = new Map();
+    const undated = [];
+    let minIdx = Infinity, maxIdx = -Infinity;
+
+    maps.forEach(function(map) {
+        const idx = timelineMonthIndex(map);
+        if (idx === null) { undated.push(map); return; }
+        if (!groups.has(idx)) groups.set(idx, []);
+        groups.get(idx).push(map);
+        if (idx < minIdx) minIdx = idx;
+        if (idx > maxIdx) maxIdx = idx;
+    });
+
+    function byOrder(a, b) { return getOrderNumber(a) - getOrderNumber(b); }
+
+    const S = SCALE_BASE;
+    const PAD = 12;
+    const GAP = 12;
+    const EMPTY = 48;
+
+    let x = 20;
+    let upH = 0, downH = 0;
+
+    function placeGroup(items, colX, colW) {
+        let hUp = 0, hDown = 0;
+        items.sort(byOrder).forEach(function(map) {
+            const big = bigSet.has(map);
+            const tile = createScaleTile(map, big);
+            const tw = tile._w * S;
+            const th = tile._h * S;
+            const up = hUp <= hDown;
+            const off = up ? hUp : hDown;
+            tile.style.left = (colX + (colW - tw) / 2) + "px";
+            tile.style.top = (up ? -(off + th) : off) + "px";
+            tile.style.width = tw + "px";
+            tile.style.height = th + "px";
+            (up ? tlUp : tlDown).appendChild(tile);
+            if (up) hUp += th + GAP; else hDown += th + GAP;
+        });
+        if (hUp > upH) upH = hUp;
+        if (hDown > downH) downH = hDown;
+    }
+
+    function columnWidth(items) {
+        if (!items.length) return EMPTY;
+        let maxW = 0;
+        items.forEach(function(map) { maxW = Math.max(maxW, getWidth(map) * S); });
+        return Math.max(EMPTY, maxW + PAD * 2);
+    }
+
+    if (isFinite(minIdx)) {
+        for (let idx = minIdx; idx <= maxIdx; idx++) {
+            const items = groups.get(idx) || [];
+            const w = columnWidth(items);
+            const year = Math.floor(idx / 12);
+            const month = idx % 12;
+            tl.cols.push({ x: x, w: w, year: year, month: month, empty: !items.length, undated: false });
+            placeGroup(items, x, w);
+            x += w;
+        }
+    }
+
+    if (undated.length) {
+        if (tl.cols.length) x += 60;
+        const w = columnWidth(undated);
+        tl.cols.push({ x: x, w: w, year: null, month: null, empty: false, undated: true });
+        placeGroup(undated, x, w);
+        x += w;
+    }
+
+    tl.width = x + 20;
+    tl.upH = upH;
+    tl.downH = downH;
+
+    // сегменты годов
+    tl.cols.forEach(function(col) {
+        const last = tl.years[tl.years.length - 1];
+        const label = col.undated ? "Без даты" : String(col.year);
+        if (last && last.label === label && !col.undated) {
+            last.x1 = col.x + col.w;
+        } else {
+            tl.years.push({ x0: col.x, x1: col.x + col.w, label: label });
+        }
+    });
+
+    // элементы линейки создаём один раз, потом только двигаем
+    tl.years.forEach(function(seg) {
+        const el = document.createElement("div");
+        el.className = "tl-y";
+        const span = document.createElement("span");
+        span.textContent = seg.label;
+        el.appendChild(span);
+        tlRuler.appendChild(el);
+        tl.yearEls.push(el);
+    });
+    tl.cols.forEach(function(col) {
+        const el = document.createElement("div");
+        el.className = "tl-m" + (col.empty ? " empty" : "");
+        const span = document.createElement("span");
+        span.textContent = col.undated ? "" : TL_MONTHS[col.month];
+        el.appendChild(span);
+        tlRuler.appendChild(el);
+        tl.colEls.push(el);
+    });
+
+    tl.ready = true;
+
+    if (keepView && prevCount === maps.length && tlViewport.clientWidth) {
+        applyTimelineView();
+    } else {
+        fitTimeline();
+    }
+
+    updateSelectedCards();
+
+}
+
+function clampTimelineView() {
+
+    const vw = tlViewport.clientWidth;
+    const vh = tlViewport.clientHeight;
+
+    tl.z = Math.max(TL_ZMIN, Math.min(TL_ZMAX, tl.z));
+
+    const minTx = 100 - tl.width * tl.z;
+    const maxTx = vw - 100;
+    tl.tx = Math.max(minTx, Math.min(maxTx, tl.tx));
+
+    const minTy = 100 - (tl.downH + TL_BAND / tl.z) * tl.z;
+    const maxTy = vh - 100 + (tl.upH + TL_BAND / tl.z) * tl.z;
+    tl.ty = Math.max(minTy, Math.min(maxTy, tl.ty));
+
+}
+
+function applyTimelineView() {
+
+    if (!tl.ready) return;
+
+    clampTimelineView();
+
+    tlWorld.style.transform =
+        "translate(" + tl.tx + "px," + tl.ty + "px) scale(" + tl.z + ")";
+
+    const off = TL_BAND / tl.z;
+    tlUp.style.transform = "translateY(" + (-off) + "px)";
+    tlDown.style.transform = "translateY(" + off + "px)";
+
+    tlWorld.classList.toggle("pixelated", tl.z >= 1);
+
+    tlRange.value = Math.log2(tl.z);
+    tlPercent.textContent =
+        (tl.z < 0.1 ? (tl.z * 100).toFixed(1) : Math.round(tl.z * 100)) + "%";
+
+    scheduleRuler();
+
+}
+
+function scheduleRuler() {
+    if (tl.raf) return;
+    tl.raf = requestAnimationFrame(function() {
+        tl.raf = 0;
+        updateTimelineRuler();
+    });
+}
+
+function updateTimelineRuler() {
+
+    if (!tl.ready) return;
+
+    const vw = tlViewport.clientWidth;
+    const vh = tlViewport.clientHeight;
+    const z = tl.z;
+
+    // линейка идёт по шкале, но не уходит за край окна
+    const top = Math.max(0, Math.min(vh - 48, tl.ty - 24));
+    tlRuler.style.top = top + "px";
+
+    tl.years.forEach(function(seg, i) {
+        const el = tl.yearEls[i];
+        const sx0 = tl.tx + seg.x0 * z;
+        const sx1 = tl.tx + seg.x1 * z;
+        if (sx1 < 0 || sx0 > vw) { el.style.display = "none"; return; }
+        const width = sx1 - sx0;
+        el.style.display = "block";
+        el.style.left = sx0 + "px";
+        el.style.width = width + "px";
+        const label = el.firstChild;
+        // подпись года «прилипает» к левому краю окна, пока год виден
+        const shift = Math.min(Math.max(-sx0, 0) + 6, Math.max(width - 60, 6));
+        label.style.left = shift + "px";
+    });
+
+    tl.cols.forEach(function(col, i) {
+        const el = tl.colEls[i];
+        const sx0 = tl.tx + col.x * z;
+        const w = col.w * z;
+        if (sx0 + w < 0 || sx0 > vw || w < 3) { el.style.display = "none"; return; }
+        el.style.display = "block";
+        el.style.left = sx0 + "px";
+        el.style.width = w + "px";
+        el.firstChild.style.display = w >= 30 ? "block" : "none";
+    });
+
+}
+
+function zoomTimelineAt(factor, mx, my) {
+
+    const newZ = Math.max(TL_ZMIN, Math.min(TL_ZMAX, tl.z * factor));
+    const k = newZ / tl.z;
+
+    tl.tx = mx - (mx - tl.tx) * k;
+    tl.ty = my - (my - tl.ty) * k;
+    tl.z = newZ;
+
+    applyTimelineView();
+
+}
+
+function fitTimeline() {
+
+    const vw = tlViewport.clientWidth || 1000;
+    const vh = tlViewport.clientHeight || 600;
+
+    tl.z = Math.max(TL_ZMIN, Math.min(1, (vw - 40) / tl.width));
+    tl.tx = 20;
+    tl.ty = vh / 2;
+
+    applyTimelineView();
+
+}
+
+/* ---------- перетаскивание, колёсико, щипок ---------- */
+
+const tlPointers = new Map();
+let tlPinch = null;
+let tlStart = null;
+
+tlViewport.addEventListener("pointerdown", function(event) {
+
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    tlPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (tlPointers.size === 1) {
+        tlMoved = false;
+        tlStart = { x: event.clientX, y: event.clientY };
+    }
+
+    if (tlPointers.size === 2) {
+        const pts = Array.from(tlPointers.values());
+        tlPinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        tlMoved = true;
+    }
+
+    tlViewport.classList.add("dragging");
+
+});
+
+window.addEventListener("pointermove", function(event) {
+
+    const prev = tlPointers.get(event.pointerId);
+    if (!prev) return;
+
+    const now = { x: event.clientX, y: event.clientY };
+
+    if (tlPointers.size === 1) {
+
+        if (!tlMoved && Math.hypot(now.x - tlStart.x, now.y - tlStart.y) > 4) tlMoved = true;
+
+        if (tlMoved) {
+            tl.tx += now.x - prev.x;
+            tl.ty += now.y - prev.y;
+            applyTimelineView();
+        }
+
+    } else if (tlPointers.size === 2 && tlPinch) {
+
+        tlPointers.set(event.pointerId, now);
+        const pts = Array.from(tlPointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const rect = tlViewport.getBoundingClientRect();
+        const cx = (pts[0].x + pts[1].x) / 2 - rect.left;
+        const cy = (pts[0].y + pts[1].y) / 2 - rect.top;
+
+        if (dist > 0 && tlPinch > 0) zoomTimelineAt(dist / tlPinch, cx, cy);
+        tlPinch = dist;
+        return;
+
+    }
+
+    tlPointers.set(event.pointerId, now);
+
+});
+
+function tlPointerEnd(event) {
+
+    if (!tlPointers.has(event.pointerId)) return;
+    tlPointers.delete(event.pointerId);
+    if (tlPointers.size < 2) tlPinch = null;
+
+    if (!tlPointers.size) {
+        tlViewport.classList.remove("dragging");
+        // клик после перетаскивания приходит сразу за pointerup — гасим флаг чуть позже
+        setTimeout(function() { tlMoved = false; }, 0);
+    }
+
+}
+
+window.addEventListener("pointerup", tlPointerEnd);
+window.addEventListener("pointercancel", tlPointerEnd);
+
+tlViewport.addEventListener("wheel", function(event) {
+
+    event.preventDefault();
+
+    const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+    const rect = tlViewport.getBoundingClientRect();
+
+    zoomTimelineAt(
+        Math.exp(-delta * 0.0015),
+        event.clientX - rect.left,
+        event.clientY - rect.top
+    );
+
+}, { passive: false });
+
+tlRange.addEventListener("input", function() {
+    const factor = Math.pow(2, parseFloat(tlRange.value)) / tl.z;
+    zoomTimelineAt(factor, tlViewport.clientWidth / 2, tlViewport.clientHeight / 2);
+});
+
+tlFit.addEventListener("click", fitTimeline);
+
+tlOne.addEventListener("click", function() {
+    zoomTimelineAt(1 / tl.z, tlViewport.clientWidth / 2, tlViewport.clientHeight / 2);
+});
+
+window.addEventListener("resize", function() {
+    if (timelineActive) applyTimelineView();
+});
 
 
 /* =========================================================
