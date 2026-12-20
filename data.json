@@ -989,6 +989,106 @@
             "ratio": "1 / 2",
             "image": "maps/ma-000100.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000101",
+            "author": "Drachentoter, BLODI",
+            "title": "-",
+            "date": "2024-08",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000101.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000102",
+            "author": "xxXLyLyXxx, Decay",
+            "title": "-",
+            "date": "2024-04",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000102.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000103",
+            "author": "alt_150X",
+            "title": "-",
+            "date": "2025-04",
+            "size": "2x3",
+            "ratio": "2 / 3",
+            "image": "maps/ma-000103.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000104",
+            "author": "Anton_3827",
+            "title": "-",
+            "date": "2025-08",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000104.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000105",
+            "author": "ashvira, gR0m0vEpgh3c",
+            "title": "-",
+            "date": "2022-01",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000105.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000106",
+            "author": "tetatokita",
+            "title": "-",
+            "date": "2024-02",
+            "size": "6x3",
+            "ratio": "6 / 3",
+            "image": "maps/ma-000106.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000107",
+            "author": "gR0m0v3pg3c",
+            "title": "-",
+            "date": "2024-02",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000107.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000108",
+            "author": "try_it",
+            "title": "-",
+            "date": "2025-07",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000108.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000109",
+            "author": "Fraeroc4ik",
+            "title": "-",
+            "date": "2026-12",
+            "size": "2x2",
+            "ratio": "2 / 2",
+            "image": "maps/ma-000109.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000110",
+            "author": "ENOTUKYBPOTIK",
+            "title": "-",
+            "date": "2023-05",
+            "size": "6x8",
+            "ratio": "6 / 8",
+            "image": "maps/ma-000110.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -1110,16 +1210,6 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/12.png",
-            "nsfw": false
-        },
-        {
-            "id": "ma-13",
-            "author": "Dudu, Asd51",
-            "title": "",
-            "date": "2024-04",
-            "size": "1x1",
-            "ratio": "1 / 1",
-            "image": "maps/13.png",
             "nsfw": false
         },
         {
@@ -3920,6 +4010,146 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/300.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-301",
+            "author": "Dosia, marunara9",
+            "title": "",
+            "date": "2022-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/301.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-302",
+            "author": "Dosia, marunara9",
+            "title": "",
+            "date": "2022-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/302.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-303",
+            "author": "Piitzo, Sadzetros",
+            "title": "",
+            "date": "2022-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/303.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-304",
+            "author": "Dosia, marunara9",
+            "title": "",
+            "date": "2022-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/304.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-305",
+            "author": "Alevet, Dosia, marunara9, korochka_hleba",
+            "title": "",
+            "date": "2023-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/305.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-306",
+            "author": "_n0nam3_",
+            "title": "",
+            "date": "2024-07",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/306.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-307",
+            "author": "BLODI, Drachentoter",
+            "title": "",
+            "date": "2024-07",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/307.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-308",
+            "author": "Asd51, apelcin4ik_RTX6",
+            "title": "",
+            "date": "2023-08",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/308.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-309",
+            "author": "NeHausmaster",
+            "title": "",
+            "date": "2024-07",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/309.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-310",
+            "author": "NeHausmaster",
+            "title": "",
+            "date": "2024-07",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/310.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-311",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/311.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-312",
+            "author": "Mixik666, Kurapika",
+            "title": "",
+            "date": "2023-11",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/312.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-313",
+            "author": "Dudu, Asd51",
+            "title": "",
+            "date": "2024-04",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/313.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-314",
+            "author": "Dudu",
+            "title": "",
+            "date": "2026-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/314.png",
             "nsfw": false
         }
     ]
