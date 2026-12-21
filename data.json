@@ -1089,6 +1089,76 @@
             "ratio": "6 / 8",
             "image": "maps/ma-000110.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000111",
+            "author": "_n0nam3_",
+            "title": "USSR",
+            "date": "2026-07",
+            "size": "4x2",
+            "ratio": "4 / 2",
+            "image": "maps/ma-000111.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000112",
+            "author": "Bad_playerG, SERGOGX81",
+            "title": "-",
+            "date": "2026-12",
+            "size": "3x3",
+            "ratio": "3 / 3",
+            "image": "maps/ma-000112.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000113",
+            "author": "alt_150X",
+            "title": "-",
+            "date": "2024-08",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000113.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000114",
+            "author": "XomepG",
+            "title": "-",
+            "date": "2025-06",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000114.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000115",
+            "author": "ashvira, xxXLyLyXxx",
+            "title": "-",
+            "date": "2022-03",
+            "size": "2x3",
+            "ratio": "2 / 3",
+            "image": "maps/ma-000115.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000116",
+            "author": "ashvira",
+            "title": "-",
+            "date": "2022-06",
+            "size": "3x2",
+            "ratio": "3 / 2",
+            "image": "maps/ma-000116.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000117",
+            "author": "TheFullZooMi, Vladvortex, _n0nam3_, DOTOR_FORCSCORP, Dudu, gazon",
+            "title": "2027",
+            "date": "2026-12",
+            "size": "6x4",
+            "ratio": "6 / 4",
+            "image": "maps/ma-000117.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -2460,16 +2530,6 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/141.png",
-            "nsfw": false
-        },
-        {
-            "id": "ma-142",
-            "author": "REZONATOR",
-            "title": "D.T. & V.P.",
-            "date": "2025-01",
-            "size": "1x1",
-            "ratio": "1 / 1",
-            "image": "maps/142.png",
             "nsfw": false
         },
         {
@@ -4150,6 +4210,56 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/314.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-315",
+            "author": "Stik3r",
+            "title": "",
+            "date": "2024-12",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/315.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-316",
+            "author": "REZONATOR",
+            "title": "",
+            "date": "2025-01",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/316.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-317",
+            "author": "gR0m0vEpgh3c",
+            "title": "",
+            "date": "2025-03",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/317.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-318",
+            "author": "MrFolium",
+            "title": "",
+            "date": "2025-03",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/318.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-319",
+            "author": "Twedis, ashvira",
+            "title": "",
+            "date": "2022-02",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/319.png",
             "nsfw": false
         }
     ]
