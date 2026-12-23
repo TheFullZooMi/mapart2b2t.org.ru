@@ -388,7 +388,7 @@
             "size": "1x2",
             "ratio": "1 / 2",
             "image": "maps/ma-000039.png",
-            "nsfw": false
+            "nsfw": true
         },
         {
             "id": "ma-000040",
@@ -1118,7 +1118,7 @@
             "size": "1x2",
             "ratio": "1 / 2",
             "image": "maps/ma-000113.png",
-            "nsfw": false
+            "nsfw": true
         },
         {
             "id": "ma-000114",
