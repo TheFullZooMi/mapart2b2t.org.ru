@@ -1159,6 +1159,36 @@
             "ratio": "6 / 4",
             "image": "maps/ma-000117.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000118",
+            "author": "Dosia, marunara9",
+            "title": "-",
+            "date": "2022-06",
+            "size": "3x2",
+            "ratio": "3 / 2",
+            "image": "maps/ma-000118.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-000119",
+            "author": "Alevet",
+            "title": "-",
+            "date": "2022-05",
+            "size": "1x2",
+            "ratio": "1 / 2",
+            "image": "maps/ma-000119.png",
+            "nsfw": true
+        },
+        {
+            "id": "ma-000120",
+            "author": "anus_fermera37",
+            "title": "-",
+            "date": "2024-04",
+            "size": "7x9",
+            "ratio": "7 / 9",
+            "image": "maps/ma-000120.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -4260,6 +4290,176 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/319.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-320",
+            "author": "Dosia",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/320.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-321",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/321.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-322",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/322.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-323",
+            "author": "ashvira",
+            "title": "",
+            "date": "2022-06",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/323.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-324",
+            "author": "Twedis",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/324.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-325",
+            "author": "Fisher",
+            "title": "",
+            "date": "2023-05",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/325.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-326",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/326.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-327",
+            "author": "dushkano",
+            "title": "",
+            "date": "2023-11",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/327.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-328",
+            "author": "ashvira",
+            "title": "",
+            "date": "2022-06",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/328.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-329",
+            "author": "Alevet",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/329.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-330",
+            "author": "_n0nam3_",
+            "title": "",
+            "date": "2024-07",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/330.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-331",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/331.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-332",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/332.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-333",
+            "author": "-",
+            "title": "",
+            "date": "0000-00",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/333.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-334",
+            "author": "_n0nam3_, ARWYX",
+            "title": "",
+            "date": "2024-06",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/334.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-335",
+            "author": "Clasher",
+            "title": "",
+            "date": "2022-06",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/335.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-336",
+            "author": "ashvira",
+            "title": "",
+            "date": "2022-06",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/336.png",
             "nsfw": false
         }
     ]
