@@ -1189,6 +1189,26 @@
             "ratio": "7 / 9",
             "image": "maps/ma-000120.png",
             "nsfw": false
+        },
+        {
+            "id": "ma-000121",
+            "author": "mr_kotik_",
+            "title": "-",
+            "date": "2024-01",
+            "size": "3x4",
+            "ratio": "3 / 4",
+            "image": "maps/ma-000121.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-000122",
+            "author": "vethaer",
+            "title": "-",
+            "date": "2025-03",
+            "size": "2x1",
+            "ratio": "2 / 1",
+            "image": "maps/ma-000122.png",
+            "nsfw": false
         }
     ],
     "smallMaps": [
@@ -4460,6 +4480,16 @@
             "size": "1x1",
             "ratio": "1 / 1",
             "image": "maps/336.png",
+            "nsfw": false
+        },
+        {
+            "id": "ma-337",
+            "author": "dapl135",
+            "title": "",
+            "date": "2024-08",
+            "size": "1x1",
+            "ratio": "1 / 1",
+            "image": "maps/337.png",
             "nsfw": false
         }
     ]
